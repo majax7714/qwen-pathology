@@ -6,7 +6,7 @@ authors:
     given-names: Max
     # alias: Ajax
 repository-code: "TODO: public repository URL (GitHub not yet set up)"
-license: "TODO: MIT or Apache-2.0 (see LICENSE)"
+license: MIT
 version: "1.0.0"
 date-released: "TODO"
 preferred-citation:

@@ -3,8 +3,9 @@
 Reproduction artifact for the note **"In-Context Conditioning Helps Code Models — Except
 Qwen2.5-Coder: A Measured Double Dissociation."**
 
-> Paper: **[paper link TK]** · Journal / research record: **[link TK]** (the append-only
-> record from which every number here is drawn verbatim; not yet public).
+> Paper: **[paper link TK]** · Journal / research record:
+> **https://github.com/majax7714/Ajax-composite** (the append-only record from which every
+> number here is drawn verbatim, including all pre-registrations and falsified predictions).
 
 The note reports a family-specific pathology: in-context conditioning that *helps* other
 small code models (DeepSeek-Coder-1.3B, StarCoder2-3B) *degrades* Qwen2.5-Coder-1.5B,
@@ -75,8 +76,8 @@ This is the acceptance checklist. Every number is checked by `make verify` again
 | DeepSeek-Coder-1.3B | 0.362 | 0.494 | **0.468** | ↑ above own i.i.d.; **p ≈ 0.003** |
 | StarCoder2-3B | 0.358 | 0.494 | 0.405 | ↑ +0.046 (n.s.) |
 
-Qwen copy-fidelity in this cell = **0.57**. StarCoder2's cells are `[TK]` in the current
-draft; they resolve to **0.358 → 0.405** (recorded here, for Ajax to fill in).
+Qwen copy-fidelity in this cell = **0.57**. StarCoder2's i.i.d./conditioned cells
+(**0.358 → 0.405**) were `[TK]` in draft v1 and are now filled in the note (v2).
 Stat: one-sided MC sign-flip Wilcoxon (trials=20000, seed=17). Pools: `d2c_*` (Qwen),
 `h1_*_d2c_*` (others); artifacts in `data/frozen/artifacts_code_cell.json`.
 
@@ -263,6 +264,6 @@ docs/verify_run.md            committed clean-room verify transcript
 
 ## License / citation
 
-**LICENSE is a TODO for Ajax** (MIT vs Apache-2.0 — see `LICENSE`). `CITATION.cff` has the
-paper/repo/date placeholders to fill at submission. LiveCodeBench and the model weights
+**MIT** (see [`LICENSE`](LICENSE)). `CITATION.cff` still has the paper-URL/repo-URL/date
+placeholders to fill at submission. LiveCodeBench and the model weights
 carry their own upstream licenses (not redistributed / pinned-and-fetched).

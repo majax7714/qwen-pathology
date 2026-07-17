@@ -10,7 +10,7 @@ readme = "README.md"
 # Tier-1 (VERIFY) runs on CPython 3.10+. The Tier-2 (REGENERATE) GPU environment used
 # CPython 3.12 (the research Modal image); vLLM below pins the exact version used.
 requires-python = ">=3.10"
-license = { text = "SEE LICENSE FILE — pending Ajax's choice (MIT vs Apache-2.0)" }
+license = { text = "MIT" }
 
 # Tier-1 VERIFY is deliberately near-dependency-free and CPU-only: scoring, statistics,
 # the floor model, and AST novelty all run on the Python standard library. The single

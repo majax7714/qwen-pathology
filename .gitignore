@@ -23,4 +23,4 @@ data/benchmark/*.jsonl
 # The paper DRAFT is the input this repo reproduces, not a repo artifact. It carries
 # internal [TK] notes and references to the private research record, so it is not
 # committed here; the README links to the published paper instead.
-qwen-pathology-note-v1.md
+qwen-pathology-note-v*.md
