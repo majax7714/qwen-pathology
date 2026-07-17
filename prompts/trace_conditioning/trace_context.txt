@@ -1,0 +1,19 @@
+# PROVENANCE: research repo scripts/modal_lcb.py :: _p3b_context(arm="TRACE", ...) and the
+#   byte-identical scripts/modal_h1.py :: _trace_context(a). The verbatim execution-trace
+#   feedback channel (the standard self-repair signal). {n_failed}/{n_tests} from the
+#   artifact; {stdin}/{expected}/{actual} are the first failing test's input, expected
+#   output, and actual output, each captured with a 512-character cap
+#   (scripts/modal_h1.py :: h2_trace_capture / modal_lcb.py :: lcb_trace_capture).
+# Authoritative builder: src/scaffolds.py::trace_context().
+#
+# ==================== TEMPLATE (verbatim; {..} are substitution fields) ====================
+A previous attempt failed {n_failed} of {n_tests} tests.
+First failing test:
+input:
+{stdin}
+expected output:
+{expected}
+actual output:
+{actual}
+Write a correct complete program.
+# ==========================================================================================

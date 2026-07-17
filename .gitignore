@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.DS_Store
+
+# Fetched benchmark data is never committed (fetched per §3.5, not vendored).
+data/benchmark/cache/
+data/benchmark/*.parquet
+data/benchmark/*.jsonl
+
+# Compiled AST kernel (optional C speedup; pure-Python is the default reference).
+*.so
+
+# NOTE: data/pools/ IS committed (frozen Tier-1 inputs, ~37 MB). Do not add it here.
+
+# The paper DRAFT is the input this repo reproduces, not a repo artifact. It carries
+# internal [TK] notes and references to the private research record, so it is not
+# committed here; the README links to the published paper instead.
+qwen-pathology-note-v1.md

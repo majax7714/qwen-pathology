@@ -1,0 +1,13 @@
+TODO (Ajax's call — flagged in the handoff §6): choose MIT or Apache-2.0 for the
+public reproduction artifact, then replace this file with the chosen license text and
+update `license` in pyproject.toml and `license` in CITATION.cff.
+
+Recommendation: match whatever license the paper/journal repo will carry. MIT is the
+lightest and matches the research repo's own pyproject (license = "MIT"); Apache-2.0
+adds an explicit patent grant. Either is fine for released data + analysis code.
+
+Third-party data note (unaffected by the choice above): LiveCodeBench problems and
+tests are NOT redistributed here — they are fetched from the official source under
+their own license (see data/benchmark/). Model weights are pinned by revision and
+downloaded from Hugging Face under each model's own license (Qwen2.5-Coder: Apache-2.0;
+DeepSeek-Coder: its model license; StarCoder2: BigCode OpenRAIL-M).

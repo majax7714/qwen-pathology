@@ -1,0 +1,53 @@
+# §4.5 — the DeepSeek four-arm stratum battery (the centerpiece table).
+# Paper table §4.5 (DeepSeek column): B1 1 / TRACE 2 / HINT 9 (p=0.0039) / SELFHINT 3.
+# Makefile: table-four-arm / -regen ; analysis-floor ; analysis-selfhint-grades.
+
+cell: deepseek_fourarm
+model: deepseek-coder-1.3b-base
+stratum_size: 76                # pass@50=0 on the DeepSeek LCB-medium screen (superset of Qwen's 68)
+stratum_ids_from: data/frozen/strata/deepseek_medium_76.json
+
+screen:
+  pool: [j4_screen_cand, j4_screen_res]
+  n_problems: 78
+  k: 50
+  temperature: 0.8
+  top_p: 1.0
+  seed: 17
+  judge: all_cases
+
+arms:                           # one generation batch, 4 arms, order B1/TRACE/HINT/SELFHINT
+  pool: [j4_arms_cand, j4_arms_res]     # 304 rows: 76 B1, 76 TRACE, 76 HINT, 76 SELFHINT
+  rerun: [j4_res_rerun]                 # 15/15 recovered rows rerun-stable
+  traces: [j4_traces]                   # frozen first-failing-case captures + error class
+  selfhints: [j4_selfhints]
+
+hint_set:
+  base: data/frozen/hints_125.json
+  extension: data/frozen/hints_extension_3.json   # 3 medium problems not in the 125 (abc343_c/abc327_c/abc339_c)
+
+sampling:
+  n: 50
+  temperature: 0.8
+  top_p: 1.0
+  seed: 17
+  max_tokens: 1536
+  stop: ["```", "\nProblem:"]
+selfhint_generation:
+  model: deepseek-coder-1.3b-instruct
+  temperature: 0.0
+  max_tokens: 120
+  seed: 17
+  scaffold: prompts/selfhint_generation/selfhint_prompt.txt
+trace_scaffold: prompts/trace_conditioning/trace_context.txt
+hint_scaffold: prompts/hint_conditioning/hint_context.txt
+
+recovery: any_pass_at_k
+stat: mcnemar_exact_one_sided
+floor: two_component_false_zero   # point 0.00, band 0-1, pure-Beta upper 0.35; observed B1=1
+grades: data/frozen/grades/deepseek_selfhint_grades.json   # 1/76 production-adequate
+novelty:
+  metric: normalized_ast_zhang_shasha
+  threshold: 0.162                # DeepSeek HINT recoveries range 0.162-0.372 (all novel)
+  failpool_subsample: 12
+  passing_solutions_considered: 3

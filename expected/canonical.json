@@ -1,0 +1,77 @@
+{
+  "_about": "Every number the note prints, machine-readable. Each check names the paper section, the printed value, the dotted path into `python -m analyze all` output, and how the computed value must match the printed one. `make verify` (src/verify.py) fails if any check fails. match kinds: int (exact integer); roundN (round(computed,N)==paper); approx (|computed-paper|<=tol); str (exact string).",
+  "_paper": "In-Context Conditioning Helps Code Models — Except Qwen2.5-Coder (qwen-pathology-note-v1.md)",
+  "checks": [
+
+    {"id": "4.1 artifact frac (copy expectation)", "paper": 0.494, "path": "code-cond.artifact_frac_mean", "match": "round3"},
+
+    {"id": "4.1 Qwen i.i.d. frac", "paper": 0.468, "path": "code-cond.families.qwen2.5-coder-1.5b-base.iid_frac", "match": "round3"},
+    {"id": "4.1 Qwen conditioned frac", "paper": 0.374, "path": "code-cond.families.qwen2.5-coder-1.5b-base.conditioned_frac", "match": "round3"},
+    {"id": "4.1 Qwen delta cond-iid (-0.095)", "paper": -0.095, "path": "code-cond.families.qwen2.5-coder-1.5b-base.delta_conditioned_minus_iid", "match": "round3"},
+    {"id": "4.1 Qwen SINK vs copy p (~5e-5)", "paper": 5.0e-05, "path": "code-cond.families.qwen2.5-coder-1.5b-base.p_sink_vs_copy", "match": "approx", "tol": 1.0e-05},
+    {"id": "4.1 Qwen copy fidelity 0.57", "paper": 0.57, "path": "code-cond.families.qwen2.5-coder-1.5b-base.copy_fidelity", "match": "round2"},
+
+    {"id": "4.1 DeepSeek i.i.d. frac", "paper": 0.362, "path": "code-cond.families.deepseek-coder-1.3b-base.iid_frac", "match": "round3"},
+    {"id": "4.1 DeepSeek conditioned frac", "paper": 0.468, "path": "code-cond.families.deepseek-coder-1.3b-base.conditioned_frac", "match": "round3"},
+    {"id": "4.1 DeepSeek delta cond-iid (+0.107)", "paper": 0.107, "path": "code-cond.families.deepseek-coder-1.3b-base.delta_conditioned_minus_iid", "match": "round3"},
+    {"id": "4.1 DeepSeek climb p (~0.003)", "paper": 0.003, "path": "code-cond.families.deepseek-coder-1.3b-base.p_climb_above_iid", "match": "approx", "tol": 0.001},
+
+    {"id": "4.1 StarCoder2 delta (+0.046 n.s.)", "paper": 0.046, "path": "code-cond.families.starcoder2-3b.delta_conditioned_minus_iid", "match": "round3"},
+    {"id": "4.1 StarCoder2 i.i.d. frac (paper [TK] -> resolved)", "paper": 0.358, "path": "code-cond.families.starcoder2-3b.iid_frac", "match": "round3"},
+    {"id": "4.1 StarCoder2 conditioned frac (paper [TK] -> resolved)", "paper": 0.405, "path": "code-cond.families.starcoder2-3b.conditioned_frac", "match": "round3"},
+
+    {"id": "4.2 Qwen unconditioned pass 0.540", "paper": 0.540, "path": "hint-cond.families.qwen2.5-coder-1.5b-base.unconditioned_pass", "match": "round3"},
+    {"id": "4.2 Qwen hint-conditioned pass 0.444", "paper": 0.444, "path": "hint-cond.families.qwen2.5-coder-1.5b-base.hint_conditioned_pass", "match": "round3"},
+    {"id": "4.2 Qwen hint delta -0.096", "paper": -0.096, "path": "hint-cond.families.qwen2.5-coder-1.5b-base.delta", "match": "round3"},
+    {"id": "4.2 Qwen hint harm p (~0.007 = 1 - uplift 0.993)", "paper": 0.007, "path": "hint-cond.families.qwen2.5-coder-1.5b-base.p_significance", "match": "round3"},
+
+    {"id": "4.2 DeepSeek unconditioned pass 0.306", "paper": 0.306, "path": "hint-cond.families.deepseek-coder-1.3b-base.unconditioned_pass", "match": "round3"},
+    {"id": "4.2 DeepSeek hint-conditioned pass 0.394", "paper": 0.394, "path": "hint-cond.families.deepseek-coder-1.3b-base.hint_conditioned_pass", "match": "round3"},
+    {"id": "4.2 DeepSeek hint delta +0.088", "paper": 0.088, "path": "hint-cond.families.deepseek-coder-1.3b-base.delta", "match": "round3"},
+    {"id": "4.2 DeepSeek hint lift p = 0.019", "paper": 0.019, "path": "hint-cond.families.deepseek-coder-1.3b-base.p_significance", "match": "round3"},
+
+    {"id": "3/4.4 Qwen floor E[B1] = 2.01", "paper": 2.01, "path": "floor.qwen_medium.E_B1_recoveries_mixture", "match": "round2"},
+    {"id": "3/4.4 Qwen floor observed B1 (h2a) = 2", "paper": 2, "path": "floor.qwen_medium.observed_B1_h2a", "match": "int"},
+    {"id": "3/4.5 Qwen floor observed B1 (R3, 2nd hit) = 2", "paper": 2, "path": "floor.qwen_medium.observed_B1_r3", "match": "int"},
+    {"id": "3/4.5 DeepSeek floor E[B1] mixture = 0.00", "paper": 0.00, "path": "floor.deepseek_medium.E_B1_recoveries_mixture", "match": "round2"},
+    {"id": "3/4.5 DeepSeek floor pure-Beta upper = 0.35", "paper": 0.35, "path": "floor.deepseek_medium.E_B1_recoveries_pure_beta_upper", "match": "round2"},
+    {"id": "3/4.5 DeepSeek floor observed B1 = 1 (in band 0-1)", "paper": 1, "path": "floor.deepseek_medium.observed_B1", "match": "int"},
+
+    {"id": "4.4 Qwen stratum n = 68", "paper": 68, "path": "qwen-stratum.n", "match": "int"},
+    {"id": "4.4 Qwen stratum B1 recoveries = 2", "paper": 2, "path": "qwen-stratum.b1_recoveries", "match": "int"},
+    {"id": "4.4 Qwen stratum HINT recoveries = 13", "paper": 13, "path": "qwen-stratum.hint_recoveries", "match": "int"},
+    {"id": "4.4 Qwen HINT vs B1 McNemar p = 4.9e-4", "paper": 0.00049, "path": "qwen-stratum.p_hint_vs_b1_mcnemar", "match": "approx", "tol": 1.5e-05},
+    {"id": "4.4 Qwen 13/13 rerun-stable", "paper": "13/13", "path": "qwen-stratum.rerun_stable", "match": "str"},
+    {"id": "4.4 Qwen 11/13 structurally novel >= 0.17 AST", "paper": "11/13", "path": "qwen-stratum.structurally_novel_ge_0.17", "match": "str"},
+    {"id": "4.4/4.5 Qwen self-hint production-adequate 0/68", "paper": "0/68", "path": "qwen-stratum.selfhint_production_adequate", "match": "str"},
+
+    {"id": "4.5 Qwen four-arm i.i.d. control = 2", "paper": 2, "path": "qwen-stratum.four_arm_qwen.iid_control", "match": "int"},
+    {"id": "4.5 Qwen four-arm execution-trace = 1", "paper": 1, "path": "qwen-stratum.four_arm_qwen.execution_trace", "match": "int"},
+    {"id": "4.5 Qwen four-arm oracle-hint = 13", "paper": 13, "path": "qwen-stratum.four_arm_qwen.oracle_hint", "match": "int"},
+    {"id": "4.5 Qwen four-arm self-hint = 3", "paper": 3, "path": "qwen-stratum.four_arm_qwen.self_generated_hint", "match": "int"},
+
+    {"id": "4.5 Qwen production gap HINT vs SELFHINT p = 0.0032", "paper": 0.0032, "path": "qwen-selfhint.hint_vs_selfhint.p", "match": "approx", "tol": 5.0e-05},
+    {"id": "4.5 Qwen SELFHINT vs B1 p = 0.5 (floor)", "paper": 0.5, "path": "qwen-selfhint.selfhint_vs_b1.p", "match": "round3"},
+
+    {"id": "4.5 DeepSeek four-arm B1 = 1", "paper": 1, "path": "four-arm.recoveries.B1", "match": "int"},
+    {"id": "4.5 DeepSeek four-arm TRACE = 2", "paper": 2, "path": "four-arm.recoveries.TRACE", "match": "int"},
+    {"id": "4.5 DeepSeek four-arm HINT = 9", "paper": 9, "path": "four-arm.recoveries.HINT", "match": "int"},
+    {"id": "4.5 DeepSeek four-arm SELFHINT = 3", "paper": 3, "path": "four-arm.recoveries.SELFHINT", "match": "int"},
+    {"id": "4.5 DeepSeek HINT vs B1 McNemar p = 0.0039", "paper": 0.0039, "path": "four-arm.contrasts.HINT_vs_B1.p", "match": "approx", "tol": 5.0e-05},
+    {"id": "4.5 DeepSeek 15/15 rerun-stable", "paper": "15/15", "path": "four-arm.rerun_stable", "match": "str"},
+    {"id": "4.5 DeepSeek HINT recoveries all novel (min AST 0.162)", "paper": 0.162, "path": "four-arm.novelty_min", "match": "round3"},
+    {"id": "4.5 DeepSeek self-hint production-adequate 1/76", "paper": "1/76", "path": "four-arm.selfhint_production_adequate", "match": "str"}
+  ],
+
+  "_section_6_context": {
+    "_note": "§6 worked-retraction numbers (BigCodeBench headroom) are printed in the note but are NOT part of the §4 acceptance map (different benchmark; see README 'Scope'). Carried here from the frozen H1 record for transparency; not checked by `make verify`.",
+    "bigcodebench_in_band_headroom": {"deepseek": 0.177, "starcoder2": 0.252, "qwen_cap": 0.097},
+    "lcb_easy_headroom": {"qwen": 0.197, "deepseek": 0.236, "starcoder2": 0.232}
+  },
+
+  "_double_dissociation_summary": {
+    "_paper": "§4.2: Qwen -0.095/-0.096 ; DeepSeek +0.107/+0.088 (code channel delta / hint channel delta)",
+    "qwen": {"code": -0.095, "hint": -0.096},
+    "deepseek": {"code": 0.107, "hint": 0.088}
+  }
+}

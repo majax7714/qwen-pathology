@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-pathology"
+version = "1.0.0"
+description = "Reproduction artifact for 'In-Context Conditioning Helps Code Models — Except Qwen2.5-Coder'"
+readme = "README.md"
+# Tier-1 (VERIFY) runs on CPython 3.10+. The Tier-2 (REGENERATE) GPU environment used
+# CPython 3.12 (the research Modal image); vLLM below pins the exact version used.
+requires-python = ">=3.10"
+license = { text = "SEE LICENSE FILE — pending Ajax's choice (MIT vs Apache-2.0)" }
+
+# Tier-1 VERIFY is deliberately near-dependency-free and CPU-only: scoring, statistics,
+# the floor model, and AST novelty all run on the Python standard library. The single
+# runtime dependency is PyYAML, to read the configs. Nothing here touches a GPU, a model,
+# or the network.
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Tier-2 REGENERATE: GPU sampling from pinned model revisions. Versions are EXACTLY the
+# ones used for the frozen pools (research Modal image, scripts/modal_h1.py GEN_IMAGE).
+# vLLM/CUDA sampling is not bitwise-deterministic across hardware — see README.
+regen = [
+    "vllm==0.11.0",
+    "transformers==4.57.0",
+    "datasets==5.0.0",
+    "huggingface_hub",
+]
+dev = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

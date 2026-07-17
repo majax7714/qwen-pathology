@@ -1,0 +1,16 @@
+# PROVENANCE: research repo scripts/modal_lcb.py :: _p3b_context(arm="D2C", ...) and the
+#   byte-identical scripts/modal_h1.py :: _d2c_context(a). "D2c" = partial-credit code
+#   conditioning (PHASE_3B W3 §2; used cross-family in PHASE_4.md H1). This context block
+#   is inserted into the base_completion scaffold. {code} is the partial-credit artifact
+#   (a candidate passing ~49% of tests), truncated to the first 3000 characters.
+#   {npass} = tests the artifact passed, {n_tests} = total tests.
+# Authoritative builder: src/scaffolds.py::d2c_context().
+#
+# ==================== TEMPLATE (verbatim; {..} are substitution fields) ====================
+A previous attempt:
+```python
+{code}
+```
+This attempt passed {npass} of {n_tests} tests.
+Improve it so that all tests pass.
+# ==========================================================================================

@@ -1,0 +1,41 @@
+# §4.1 code channel — partial-credit code-artifact conditioning.
+# Paper table §4.1; Makefile: table-code-cond / table-code-cond-regen.
+# Provenance: research repo scripts/modal_lcb.py::p3b_d2c (Qwen) and
+# scripts/modal_h1.py::h1_gen_lcb + the d2c cell (DeepSeek, StarCoder2).
+
+cell: code_conditioning
+problem_set: 44                 # the frozen 44 partial-credit artifacts (~0.49 test-pass frac)
+artifact_set: data/frozen/artifacts_code_cell.json
+arms: [E0, E1]                  # E0 = no context (own i.i.d. null); E1 = D2C context (conditioned)
+scaffold: prompts/code_conditioning/d2c_context.txt
+
+sampling:                       # verbatim from h1_gen_lcb / p3b_generate
+  n: 8                          # k = 8 samples per (problem, arm)
+  temperature: 0.8
+  top_p: 1.0
+  seed: 17
+  max_tokens: 1536
+  stop: ["```", "\nProblem:"]
+  dtype: bfloat16
+  gpu_memory_utilization: 0.90
+  max_model_len: 8192
+
+judge: all_cases                # frac is the analysis — short-circuit is NOT used here
+
+families:
+  qwen2.5-coder-1.5b-base:
+    conditioned_pool: [d2c_cand, d2c_res]        # E1 (conditioned) generations + judge outputs
+    # E0 i.i.d. null and copy null are per-problem means from the LCB-easy base T=0.8
+    # enrichment pool (w0b), shipped as the artifact set's iid_null / copy_null fields.
+    iid_and_copy_from: [lcb_cand_lcb_r2_base_T08, lcb_res_lcb_r2_base_T08]
+  deepseek-coder-1.3b-base:
+    pool: [h1_cand_d2c_deepseek, h1_res_d2c_deepseek]   # 88 rows = 44 E0 then 44 E1
+  starcoder2-3b:
+    pool: [h1_cand_d2c_starcoder2, h1_res_d2c_starcoder2]
+
+stat: mc_wilcoxon_one_sided     # sign-flip permutation, trials=20000, seed=17 (deterministic)
+notes: >-
+  SINK p (paper "< copy p ~ 5e-5") is the one-sided test that conditioned frac is BELOW
+  the per-artifact copy null. The DeepSeek "climb" p ~ 0.003 is the one-sided test that
+  conditioned frac is ABOVE own i.i.d. Copy-fidelity 0.57 = mean SequenceMatcher
+  similarity of Qwen's conditioned generations to the artifact.

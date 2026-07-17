@@ -1,0 +1,27 @@
+# PROVENANCE: research repo scripts/modal_h1.py :: h5_selfhint_gen (prompt() closure),
+#   frozen for PHASE_5.md J3. The SELFHINT channel: an *instruct* model writes its own
+#   approach hint from the problem statement alone (no trace, no artifact, no oracle).
+#   The base model then conditions on the result via the identical hint_context block —
+#   the only variable vs the oracle HINT arm is who wrote the hint.
+#
+# Applied through the instruct model's chat template (apply_chat_template with
+#   add_generation_prompt=True) as the sole user turn. Decoding: temperature 0.0,
+#   max_tokens 120, seed 17. Post-processing: code fences stripped
+#   (re.sub(r"```.*?(```|$)", "", text, flags=re.DOTALL).strip()).
+# Producers: Qwen2.5-Coder-1.5B-Instruct (J3, Qwen column) and
+#   deepseek-coder-1.3b-instruct (J4, DeepSeek column).
+# Authoritative builder: src/scaffolds.py::selfhint_user_prompt().
+#
+# {statement} is the problem statement, truncated to the first 2500 characters.
+#
+# ==================== USER MESSAGE (verbatim; {..} are substitution fields) ================
+Problem:
+{statement}
+
+In at most two sentences, state the algorithmic approach a correct solution must take. Describe the idea only — no code, no variable names.
+# ==========================================================================================
+#
+# RESULT (recorded, not editable): the instruct models ignore the two-sentence constraint
+# and emit tutorial preambles the 120-token cap truncates (median ~90 words). Blind
+# anchored grading of what reached the base model: 0/68 (Qwen) and 1/76 (DeepSeek)
+# production-adequate (COMPLETE and CORRECT). This is the measured "production failure".

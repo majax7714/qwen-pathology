@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this reproduction artifact, please cite the note it reproduces."
+title: "qwen-pathology: reproduction artifact for 'In-Context Conditioning Helps Code Models — Except Qwen2.5-Coder'"
+authors:
+  - family-names: Marrujo
+    given-names: Max
+    # alias: Ajax
+repository-code: "TODO: public repository URL (GitHub not yet set up)"
+license: "TODO: MIT or Apache-2.0 (see LICENSE)"
+version: "1.0.0"
+date-released: "TODO"
+preferred-citation:
+  type: article
+  title: "In-Context Conditioning Helps Code Models — Except Qwen2.5-Coder: A Measured Double Dissociation"
+  authors:
+    - family-names: Marrujo
+      given-names: Max
+  year: 2026
+  # url: "TODO: paper link [TK]"

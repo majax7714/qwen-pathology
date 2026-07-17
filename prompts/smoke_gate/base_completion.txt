@@ -1,0 +1,34 @@
+# PROVENANCE: research repo scripts/modal_h1.py :: h1_gen_lcb (prompt() closure),
+#   the "frozen R2/p3b fenced-completion scaffold". Commit context: PHASE_4.md H1
+#   (2026-07-16). This is the base-completion scaffold used for EVERY LCB cell — smoke
+#   gate, i.i.d. baselines (B1/E0), and all conditioning arms. For conditioning arms an
+#   arm-specific context block (see the other prompts/ dirs) is inserted where {context}
+#   sits; smoke gate and i.i.d. baselines use NO context (the {context} block is omitted).
+# THE SCAFFOLD IS THE EXPERIMENT: reproduce byte-for-byte, including the blank lines and
+#   the opening ```python fence. Authoritative builder: src/scaffolds.py::base_prompt().
+#
+# ==================== TEMPLATE (verbatim; {..} are substitution fields) ====================
+Problem:
+{question_content}
+
+A complete Python 3 program that reads from standard input and writes the answer to standard output:
+
+```python
+# ==========================================================================================
+#
+# With a conditioning arm, {context} (already right-stripped) is inserted like so:
+#   "Problem:\n{question_content}" + "\n\n" + {context} + "\n\nA complete Python 3 ..."
+# i.e. the context block sits between the problem statement and the "A complete Python 3
+# program ..." line. Generation stops at the first ``` or a literal "\nProblem:".
+#
+# SMOKE GATE (per family, before any measured cell — no family is screened with a broken
+# template; research repo scripts/modal_h1.py h1 smoke / j5_smoke):
+#   set     : 8 LCB-easy problems x 8 samples
+#   sampling: temperature 0.8, top_p 1.0, seed 17, this scaffold, no context
+#   metrics : well_formed = fraction of the 64 completions that are non-empty
+#             degenerate  = fraction of non-empty completions shorter than 20 chars
+#   GATE    : well_formed >= 0.85 AND degenerate <= 0.10   (the R3-smoke thresholds)
+#   outcome : both DeepSeek (wf 1.00 / dg 0.00) and StarCoder2 (wf 1.00 / dg 0.00) PASSED
+#             on the frozen scaffold with zero template fixes. Qwen passes by construction
+#             (it is the frozen-config family). A failing family would get ONE recorded
+#             template fix + one re-smoke; still failing -> excluded, recorded.

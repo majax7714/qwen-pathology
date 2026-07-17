@@ -1,0 +1,34 @@
+# §4.2 language channel — natural-language strategy-hint conditioning (manipulation cell).
+# Paper table §4.2; Makefile: table-hint-cond / table-hint-cond-regen.
+# Provenance: research repo scripts/modal_h1.py::h2_manip.
+
+cell: hint_manipulation
+problem_set: 20                 # frozen mid-difficulty solvable problems (group "manip_check")
+problem_ids_from: data/frozen/hints_125.json    # groups.manip_check
+arms: [E0, HINT]                # E0 = no context; HINT = frozen approach hint in context
+scaffold: prompts/hint_conditioning/hint_context.txt
+
+sampling:                       # verbatim from h1_gen_lcb
+  n: 25                         # k = 25 samples per (problem, arm)
+  temperature: 0.8
+  top_p: 1.0
+  seed: 17
+  max_tokens: 1536
+  stop: ["```", "\nProblem:"]
+  dtype: bfloat16
+
+judge: short_circuit            # per-sample pass rate is the measure; frac unused
+
+families:
+  qwen2.5-coder-1.5b-base:
+    pool: [h2_manip_cand, h2_manip_res]           # 40 rows = 20 E0 then 20 HINT
+  deepseek-coder-1.3b-base:
+    pool: [h2_manip_cand_deepseek, h2_manip_res_deepseek]
+
+measure: per_sample_mean_pass   # per problem: fraction of k samples that pass
+stat: mc_wilcoxon_one_sided     # paired per-problem uplift, trials=20000, seed=17
+notes: >-
+  Qwen harm p ~ 0.007 is the one-sided test that the paired uplift is BELOW zero
+  (hints depress). DeepSeek lift p = 0.019 is the one-sided test that uplift is ABOVE
+  zero. The frozen artifact stores the +direction p (0.993 for Qwen); the harm-direction
+  p is its complementary tail (reproduced deterministically by src/analyze.py).

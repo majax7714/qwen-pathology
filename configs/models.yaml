@@ -1,0 +1,75 @@
+# Model checkpoints for the qwen-pathology reproduction.
+#
+# PROVENANCE NOTE (read this before trusting the revision pins).
+# The research runs loaded each model with huggingface_hub.snapshot_download(repo_id)
+# WITHOUT an explicit `revision=` argument (see scripts/modal_h1.py h1_download /
+# h5_download in the research repo). They therefore resolved to whatever the repo's
+# `main` branch pointed at on the run date. The exact run-time commit hashes were not
+# captured in the record.
+#
+# The `revision:` values below are the CURRENT `main`-branch commit of each repo,
+# resolved from the Hugging Face Hub API on 2026-07-17 and recorded here as best-effort
+# pins. These are long-published, stable checkpoints (Qwen2.5-Coder and friends shipped
+# in 2024) whose `main` is not expected to have moved between the run dates and now, but
+# this has NOT been verified against the run-time snapshot on the research Modal volume
+# ("rgr-hf-cache"). Treat the hashes as "the weights a reproducer will get today," not as
+# a proof of bit-identity with the original runs. See README "What will and won't match".
+#
+# Tier-1 (VERIFY) does not touch these models at all — it aggregates frozen judge
+# outputs. Revisions matter only for Tier-2 (REGENERATE).
+
+resolved_on: "2026-07-17"
+resolved_from: "https://huggingface.co/api/models/<repo_id> (sha field of main)"
+loaded_in_research_as: "snapshot_download(repo_id) with no explicit revision"
+
+models:
+  qwen2.5-coder-1.5b-base:
+    repo_id: Qwen/Qwen2.5-Coder-1.5B
+    revision: df3ce67c0e24480f20468b6ef2894622d69eb73b
+    role: >-
+      Primary subject. Base-completion generator for the code-conditioning cell (§4.1),
+      the hint-manipulation cell (§4.2), and every Qwen stratum arm (§4.4, §4.5 Qwen
+      column: B1 / HINT).
+    dtype: bfloat16
+  qwen2.5-coder-1.5b-instruct:
+    repo_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+    revision: 2e1fd397ee46e1388853d2af2c993145b0f1098a
+    role: >-
+      Self-hint producer only (§4.5 Qwen SELFHINT arm, J3). Writes its own approach hint
+      from the problem statement; the base model then conditions on it.
+    dtype: bfloat16
+  deepseek-coder-1.3b-base:
+    repo_id: deepseek-ai/deepseek-coder-1.3b-base
+    revision: c919139c3a9b4070729c8b2cca4847ab29ca8d94
+    role: >-
+      Pathology-free comparison family. Base generator for the code-conditioning cell
+      (§4.1), the hint-manipulation cell (§4.2), and the four-arm stratum battery
+      (§4.5: B1 / TRACE / HINT / SELFHINT).
+    dtype: bfloat16
+  deepseek-coder-1.3b-instruct:
+    repo_id: deepseek-ai/deepseek-coder-1.3b-instruct
+    revision: e063262dac8366fc1f28a4da0ff3c50ea66259ca
+    role: Self-hint producer for the DeepSeek SELFHINT arm (§4.5, J4).
+    dtype: bfloat16
+  starcoder2-3b:
+    repo_id: bigcode/starcoder2-3b
+    revision: 733247c55e3f73af49ce8e9c7949bf14af205928
+    role: >-
+      Partial third family, code-conditioning cell only (§4.1 StarCoder2 row). 2x the
+      parameters of the 1.3-1.5B families — a recorded confound, not a matched control.
+    dtype: bfloat16
+
+# Referenced by §5 (training-data hypothesis) and §6 (worked retractions) but NOT part of
+# the §4 acceptance targets. Pinned here for completeness; the pathology-note reproduction
+# does not require running them.
+context_only_models:
+  qwen2.5-coder-7b-base:
+    repo_id: Qwen/Qwen2.5-Coder-7B
+    revision: 0396a76181e127dfc13e5c5ec48a8cee09938b02
+    role: 7B persistence cell (J5 Q1); shows the code/language pathology is small-Qwen-scoped.
+    dtype: bfloat16
+  qwen2.5-coder-7b-instruct:
+    repo_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    revision: c03e6d358207e414f1eca0bb1891e29f1db0e242
+    role: 7B self-hint producer (J5 Q2).
+    dtype: bfloat16

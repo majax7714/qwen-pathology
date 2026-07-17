@@ -1,0 +1,39 @@
+# Benchmark pin for the code-generation cells and strata.
+#
+# All LiveCodeBench-derived cells were generated and judged against this dataset. The
+# benchmark is FETCHED, never vendored (see data/benchmark/). Tier-1 (VERIFY) does not
+# need it — it aggregates frozen judge outputs — so an offline Tier-1 verify never fetches
+# anything. The fetch is for Tier-2 (REGENERATE) and for the optional judge-revalidation
+# (`make rejudge`), which re-executes the frozen candidate code against freshly fetched
+# tests to confirm the frozen judge outputs.
+
+livecodebench:
+  repo_id: livecodebench/code_generation
+  split: test
+  # Loaded in the research runs with datasets==5.0.0 in offline mode from the cached
+  # snapshot. `release_v5` appears in the run logs. The `main` commit resolved from the
+  # HF Hub API on 2026-07-17 is recorded as the best-effort pin; run-time exact revision
+  # was not captured (offline cache on the Modal volume).
+  revision: bb83f1c3c643a772b7a2a8f07bd62c2aab76be8f
+  release_tag_in_logs: release_v5
+  revision_resolved_on: "2026-07-17"
+  loaded_in_research_as: 'load_dataset("livecodebench/code_generation", split="test")  # unpinned, offline cache'
+  # AUTHORITATIVE problem set: the exact question_ids the pools were judged against are
+  # shipped as id lists under data/benchmark/ (these are ours to release). The fetch
+  # script checks the fetched problems' stdin test cases against a checksum of what the
+  # pools were judged against and FAILS LOUDLY on any drift (data/benchmark/fetch_lcb.py).
+  judge:
+    testtype: stdin           # stdin/stdout problems only
+    cap_private_tests: 12     # first 3 public + up to 12 private = up to 15 cases/problem
+    timeout_seconds: 8
+    output_normalization: "per-line rstrip, then trailing-newline strip (see src/judge/lcb_judge.py norm())"
+
+# BigCodeBench is referenced only by §6 (the retracted "shallow tail" worked example:
+# DeepSeek +0.177 / StarCoder2 +0.252 in-band headroom). It is NOT in the §4 acceptance
+# map. See README "Scope: §6 retraction numbers" and expected/canonical.json ->
+# section_6_context for how those numbers are carried (from the frozen H1 artifact, not
+# re-fetched). Pinned here only if a reproducer opts into the §6 BigCodeBench check.
+bigcodebench:
+  repo_id: bigcode/bigcodebench
+  split: v0.1.4
+  status: "out-of-scope for §4 targets; §6 context only"

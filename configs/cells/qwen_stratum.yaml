@@ -1,0 +1,56 @@
+# §4.4 + §4.5 (Qwen column) — the 68-problem Qwen pass@50=0 medium stratum.
+# Paper: §4.4 (13/68 recovery, floor 2.01->2, novelty) and the Qwen column of the §4.5
+# four-arm table (iid 2 / trace 1 / hint 13 / selfhint 3).
+# Makefile: table-qwen-stratum / -regen ; analysis-floor ; analysis-selfhint-grades.
+
+cell: qwen_stratum
+model: qwen2.5-coder-1.5b-base
+stratum_size: 68                # pass@50=0 on the Qwen LCB-medium screen
+stratum_ids_from: data/frozen/strata/qwen_medium_68.json
+
+screen:                         # the k=50 pool the stratum + floor derive from
+  pool: [lcb_cand_lcb_r2_base_medium_T08, lcb_res_lcb_r2_base_medium_T08]
+  n_problems: 78
+  k: 50
+  temperature: 0.8
+  top_p: 1.0
+  seed: 17
+  judge: all_cases              # frac consumed by artifact selection + richness
+
+arms:
+  # B1 (i.i.d. control) and HINT come from the same-batch amended stratum run (h2a).
+  b1_hint_pool: [h2a_cand, h2a_res]     # 136 rows = 68 B1 then 68 HINT
+  b1_hint_rerun: [h2a_res_rerun]        # judge-rerun stability of the 13 HINT recoveries
+  # TRACE comes from the R3 medium four-arm run on the SAME 68 stratum (R3 B1 also = 2).
+  # This is why the §4.5 Qwen "iid control" and "trace" cells are sourced from R3, while
+  # "hint" is sourced from h2a — both controls equal 2. See README claims->targets map.
+  trace_pool: [r3_cand_medium_TRACE, r3_res_medium_TRACE]
+  r3_control_pool: [r3_cand_medium_B1, r3_res_medium_B1]
+  r3_traces: [r3_traces_medium]         # per-problem error class (error-type stratification)
+  # SELFHINT (Qwen column, J3): instruct model writes its own hint, base conditions on it.
+  selfhint_pool: [j3_cand, j3_res]
+  selfhints: [j3_selfhints]
+
+sampling:                       # all arms
+  n: 50                         # k = 50
+  temperature: 0.8
+  top_p: 1.0
+  seed: 17
+  max_tokens: 1536
+  stop: ["```", "\nProblem:"]
+selfhint_generation:            # J3 self-hint producer
+  model: qwen2.5-coder-1.5b-instruct
+  temperature: 0.0
+  max_tokens: 120
+  seed: 17
+  scaffold: prompts/selfhint_generation/selfhint_prompt.txt
+
+recovery: any_pass_at_k         # a problem is "recovered" if any of the k samples pass
+stat: mcnemar_exact_one_sided   # paired exact McNemar on discordant pairs
+floor: two_component_false_zero # data/frozen or recomputed from the screen pool
+grades: data/frozen/grades/qwen_selfhint_grades.json   # blind anchored grades (0/68 production-adequate)
+novelty:
+  metric: normalized_ast_zhang_shasha
+  threshold: 0.17               # "structurally novel" if min-AST vs 50-failure pool >= 0.17
+  failpool_subsample: 12        # seed 17
+  passing_solutions_considered: 3

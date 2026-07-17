@@ -1,0 +1,405 @@
+{
+ "_label": "The 44 partial-credit conditioning artifacts (\u00a74.1 code channel).",
+ "_provenance": "Frozen selection rule (research _d2c_artifacts): per LCB-easy base T=0.8 problem with a partial-credit candidate in the 40-60% test-pass band, take the band candidate nearest 0.5. `frac` is the artifact's own test-pass fraction (the copy null); `iid_null` is that problem's mean frac over the full k=50 i.i.d. pool.",
+ "n": 44,
+ "mean_frac_copy_null": 0.49448897062533426,
+ "mean_iid_null": 0.4684714023350387,
+ "artifacts": [
+  {
+   "qid": "abc326_b",
+   "cand_idx": 2,
+   "code": "n = int(input())\n\n# First, find the smallest 326-like number that is greater than N\nwhile True:\n    if n % 100 // 10 == (n // 100) * (n % 10):\n        break\n    n += 1\n\nprint(n)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.3133333333333333
+  },
+  {
+   "qid": "abc322_b",
+   "cand_idx": 0,
+   "code": "N, M = map(int, input().split())\nS = input()\nT = input()\n\nif S in T[:N] and S in T[M-1:]:\n    print(0)\nelif S in T[:N]:\n    print(1)\nelif S in T[M-1:]:\n    print(2)\nelse:\n    print(3)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.7466666666666667
+  },
+  {
+   "qid": "abc310_a",
+   "cand_idx": 6,
+   "code": "n, p, q = map(int, input().split())\nd = list(map(int, input().split()))\nmin_price = float('inf')\nfor i, di in enumerate(d):\n    min_price = min(min_price, q + di if di <= q else p + d[i-1] + di)\nprint(min_price)",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.19599999999999998
+  },
+  {
+   "qid": "abc337_b",
+   "cand_idx": 5,
+   "code": "import sys\n\nS = sys.stdin.readline().strip()\n\nif S == 'A' or S == 'B' or S == 'C' or len(S) == 0:\n    sys.stdout.write('Yes\\n')\nelse:\n    A = B = C = True\n    for i in range(len(S)):\n        if S[i] == 'A':\n            if A:\n                if i == len(S) - 1:\n                    A = False\n                    break\n                elif S[i+1] == 'B':\n                    A = False\n                    break\n                else:\n                    continue\n            else:\n                A = True\n        elif S[i] == 'B':\n            if B:\n                if i == len(S) - 1:\n                    B = False\n                    break\n                elif S[i+1] == 'C':\n                    B = False\n                    break\n                else:\n                    continue\n            else:\n                B = True\n        elif S[i] == 'C':\n            if C:\n                if i == len(S) - 1:\n                    C = False\n                    break\n                elif S[i+1] == 'A':\n                    C = False\n                    break\n                else:\n                    continue\n            else:\n                C = True\n    if A and B and C:\n        sys.stdout.write('Yes\\n')\n    else:\n        sys.stdout.write('No\\n')",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.3493333333333333
+  },
+  {
+   "qid": "abc327_a",
+   "cand_idx": 2,
+   "code": "n, s = input(), input()\nprint(\"Yes\" if any(i == j for i, j in zip(s, s[1:])) else \"No\")",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.792
+  },
+  {
+   "qid": "abc304_b",
+   "cand_idx": 39,
+   "code": "# Read the input from standard input\nn = int(input())\n\n# Check which range the input is in and print the result accordingly\nif n <= 100000:\n    print(n)\nelif n <= 1000000:\n    print(n // 10)\nelif n <= 10000000:\n    print(n // 100)\nelif n <= 100000000:\n    print(n // 1000)\nelif n <= 1000000000:\n    print(n // 10000)\nelif n <= 10000000000:\n    print(n // 100000)\nelse:\n    print(n // 1000000)",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.43333333333333335
+  },
+  {
+   "qid": "1873_A",
+   "cand_idx": 0,
+   "code": "t = int(input())\nfor _ in range(t):\n    s = input()\n    if s == 'abc':\n        print('YES')\n    elif s[0] == s[2]:\n        print('YES')\n    else:\n        print('NO')",
+   "frac": 0.6,
+   "n_tests": 5,
+   "n_failed": 2,
+   "iid_null": 0.44
+  },
+  {
+   "qid": "abc301_a",
+   "cand_idx": 3,
+   "code": "input_str = \"TTAAT\"\ninput_str = list(input_str)\ntakahashi_wins = 0\naoki_wins = 0\nfor i in range(len(input_str)):\n\tif input_str[i] == 'T':\n\t\ttakahashi_wins += 1\n\telse:\n\t\taoki_wins += 1\nif takahashi_wins > aoki_wins:\n\tprint('T')\nelif takahashi_wins < aoki_wins:\n\tprint('A')\nelse:\n\tprint('T')  # in case they had the same number of wins, Takahashi won first",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.7946666666666666
+  },
+  {
+   "qid": "abc314_b",
+   "cand_idx": 15,
+   "code": "import sys\n\nN = int(input())\nB = []\nfor _ in range(N):\n    C = int(input())\n    A = list(map(int, input().split()))\n    B.append((C, A))\nX = int(input())\n\ncount = 0\nfor i in range(N):\n    C, A = B[i]\n    if X in A:\n        count += 1\n\nprint(count)\nfor i in range(N):\n    C, A = B[i]\n    if X in A:\n        print(i + 1, end=' ')",
+   "frac": 0.6,
+   "n_tests": 15,
+   "n_failed": 6,
+   "iid_null": 0.09200000000000001
+  },
+  {
+   "qid": "abc309_a",
+   "cand_idx": 4,
+   "code": "# Paste your solution inside this block\n# The input is given from Standard Input. You are required to print the answer to Standard Output.\nA, B = map(int, input().split())\nif A < B - 1 and A > B - 4:\n    print(\"Yes\")\nelse:\n    print(\"No\")\n# end of your solution",
+   "frac": 0.5384615384615384,
+   "n_tests": 13,
+   "n_failed": 6,
+   "iid_null": 0.696923076923077
+  },
+  {
+   "qid": "abc318_a",
+   "cand_idx": 10,
+   "code": "import sys\n\nN, M, P = map(int, sys.stdin.buffer.readline().split())\n\n# Calculate the number of days between day 1 and day N\n# The number of days between day 1 and day N is (N-1) / P + 1\n# If (N-1) % P == 0, the number of days between day 1 and day N is (N-1) / P\n# If (N-1) % P != 0, the number of days between day 1 and day N is (N-1) / P + 1\nN_days = (N-1) // P + 1\n\n# Calculate the number of full moons between day 1 and day N\n# The number of full moons between day 1 and day N is the number of days between day 1 and day N minus 1\nfull_moons = N_days - 1\n\nprint(full_moons)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.49866666666666665
+  },
+  {
+   "qid": "abc318_b",
+   "cand_idx": 14,
+   "code": "def read_input():\n    n = int(input())\n    points = []\n    for _ in range(n):\n        A, B, C, D = map(int, input().split())\n        points.append((A, B, C, D))\n    return n, points\n\ndef process_input(n, points):\n    x_min = float('inf')\n    x_max = float('-inf')\n    y_min = float('inf')\n    y_max = float('-inf')\n    for point in points:\n        x_min = min(x_min, point[0])\n        x_max = max(x_max, point[1])\n        y_min = min(y_min, point[2])\n        y_max = max(y_max, point[3])\n    return x_min, x_max, y_min, y_max\n\ndef compute_area(points):\n    x_min, x_max, y_min, y_max = process_input(n, points)\n    return (x_max - x_min) * (y_max - y_min)\n\nif __name__ == '__main__':\n    n, points = read_input()\n    area = compute_area(points)\n    print(area)",
+   "frac": 0.4,
+   "n_tests": 15,
+   "n_failed": 9,
+   "iid_null": 0.13066666666666665
+  },
+  {
+   "qid": "abc321_b",
+   "cand_idx": 11,
+   "code": "import sys\n\nN, X = map(int, input().split())\nscores = [int(x) for x in input().split()]\n\nscores.sort()\nscores.pop() # highest score\nscores.pop(0) # lowest score\nprint(max(0, X - sum(scores)))",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.2
+  },
+  {
+   "qid": "abc310_b",
+   "cand_idx": 4,
+   "code": "from collections import defaultdict\n\ndef main():\n    N, M = map(int, input().split())\n    prices = [0] * N\n    functions = defaultdict(list)\n    for i in range(N):\n        p, c, *fs = map(int, input().split())\n        prices[i] = p\n        functions[c].extend(fs)\n    \n    for i in range(N):\n        for j in range(i+1, N):\n            if prices[i] >= prices[j] and set(functions[i]).issubset(functions[j]):\n                print(\"Yes\")\n                return\n    print(\"No\")\n\nif __name__ == '__main__':\n    main()",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.15866666666666668
+  },
+  {
+   "qid": "abc313_a",
+   "cand_idx": 24,
+   "code": "import sys\n\n# read input\nn = int(sys.stdin.readline().strip())\np = list(map(int, sys.stdin.readline().strip().split()))\n\n# find the minimum non-negative integer x such that P_1 + x > P_i for all i \\neq 1\nx = 0\nfor i in range(1, n):\n    if p[i] <= p[0]:\n        x = max(x, p[i] - p[0] + 1)\n\n# print the answer\nprint(x)",
+   "frac": 0.6,
+   "n_tests": 15,
+   "n_failed": 6,
+   "iid_null": 0.20800000000000002
+  },
+  {
+   "qid": "abc329_a",
+   "cand_idx": 28,
+   "code": "s = input()\nprint(s[0], end=' ')\nfor i in range(1, len(s)):\n    if s[i-1] != s[i]:\n        print(s[i], end=' ')",
+   "frac": 0.4444444444444444,
+   "n_tests": 9,
+   "n_failed": 5,
+   "iid_null": 0.7555555555555555
+  },
+  {
+   "qid": "abc324_a",
+   "cand_idx": 3,
+   "code": "input_str = \"3 2 4\"\ninput_list = list(map(int, input_str.split()))\nprint(\"Yes\" if input_list.count(input_list[0]) == len(input_list) else \"No\")",
+   "frac": 0.6,
+   "n_tests": 15,
+   "n_failed": 6,
+   "iid_null": 0.8573333333333334
+  },
+  {
+   "qid": "abc332_a",
+   "cand_idx": 13,
+   "code": "N, S, K = map(int, input().split())\nprices = []\nfor _ in range(N):\n    P, Q = map(int, input().split())\n    prices.append((P, Q))\nprices.sort(key=lambda x: x[0], reverse=True)\ntotal_price = 0\nshipping_fee = 0\nfor P, Q in prices:\n    total_price += P * Q\n    if total_price >= S:\n        shipping_fee = 0\n        break\n    else:\n        shipping_fee = K\namount = total_price + shipping_fee\nprint(amount)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.48266666666666663
+  },
+  {
+   "qid": "abc319_b",
+   "cand_idx": 13,
+   "code": "N = int(input())\nd = [1]\nfor i in range(2, 9):\n    if N % i == 0:\n        d.append(i)\ns = ['' for _ in range(N+1)]\nfor i in range(N+1):\n    for j in d:\n        if i % (N/j) == 0:\n            s[i] = str(j)\n            break\nprint(''.join(s))",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.1
+  },
+  {
+   "qid": "abc303_a",
+   "cand_idx": 4,
+   "code": "from collections import defaultdict\n\ndef is_similar(a, b):\n    return [] == [x for x, y in zip(a, b) if x != y and (x != '1' or y != 'l') and (x != '0' or y != 'o')]\n\nN = int(input())\nS = input()\nT = input()\n\nprint(\"Yes\" if is_similar(S, T) else \"No\")",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.516
+  },
+  {
+   "qid": "abc338_a",
+   "cand_idx": 5,
+   "code": "import sys\n\n# Read the input string\nS = sys.stdin.readline().strip()\n\n# Check if the first character of S is uppercase and all other characters are lowercase\nif S[0].isupper() and not S[1:].islower():\n    print('Yes')\nelse:\n    print('No')",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.7813333333333334
+  },
+  {
+   "qid": "abc339_a",
+   "cand_idx": 28,
+   "code": "s = input()\ni = len(s) - 1\nwhile i > 0 and s[i] == '.':\n    i -= 1\nprint(s[i:])",
+   "frac": 0.4,
+   "n_tests": 15,
+   "n_failed": 9,
+   "iid_null": 0.528
+  },
+  {
+   "qid": "abc305_a",
+   "cand_idx": 2,
+   "code": "n = int(input())\n\n# calculate the distance from the start to the nearest water station\ndistance = n % 5\n\n# if the distance is 0, the nearest water station is the start\nif distance == 0:\n    print(0)\n# otherwise, the nearest water station is either the start or the next water station\nelse:\n    # if the distance is less than or equal to 2, the nearest water station is the next water station\n    if distance <= 2:\n        print(int(n / 5) * 5)\n    # otherwise, the nearest water station is the previous water station\n    else:\n        print(int((n - 1) / 5) * 5)",
+   "frac": 0.5,
+   "n_tests": 10,
+   "n_failed": 5,
+   "iid_null": 0.244
+  },
+  {
+   "qid": "abc312_a",
+   "cand_idx": 4,
+   "code": "# Paste your solution inside this box\nS = input()\nif S in []:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+   "frac": 0.5,
+   "n_tests": 14,
+   "n_failed": 7,
+   "iid_null": 0.8414285714285714
+  },
+  {
+   "qid": "abc308_a",
+   "cand_idx": 28,
+   "code": "s = input()\ns = [int(x) for x in s.split()]\ns.sort()\nif s[0] % 25 == 0:\n    if s[7] % 25 == 0:\n        if all(s[i] <= s[i+1] for i in range(7)):\n            print(\"Yes\")\n        else:\n            print(\"No\")\n    else:\n        print(\"No\")\nelse:\n    print(\"No\")",
+   "frac": 0.6,
+   "n_tests": 15,
+   "n_failed": 6,
+   "iid_null": 0.7386666666666666
+  },
+  {
+   "qid": "abc326_a",
+   "cand_idx": 1,
+   "code": "# Read the input\nx, y = map(int, input().split())\n\n# Determine if Takahashi uses the stairs\nif x < y and (y - x) % 5 == 0:\n    print(\"Yes\")\nelse:\n    print(\"No\")",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.5746666666666667
+  },
+  {
+   "qid": "abc336_a",
+   "cand_idx": 35,
+   "code": "import sys\n\ndef dragon_string(n):\n    if n == 1:\n        return \"Long\"\n    elif n == 2:\n        return \"Loong\"\n    else:\n        prev = dragon_string(n - 1)\n        return \"L\" + \"o\"*n + \"n\" + \"g\"\n\nN = int(sys.stdin.readline().strip())\nprint(dragon_string(N))",
+   "frac": 0.4,
+   "n_tests": 10,
+   "n_failed": 6,
+   "iid_null": 0.606
+  },
+  {
+   "qid": "abc321_a",
+   "cand_idx": 3,
+   "code": "input_number = int(input())\nN = len(str(input_number))\nfirst_digit = input_number\nfor i in range(1, N):\n    if first_digit <= input_number % 10:\n        print('No')\n        break\n    first_digit = input_number % 10\n    input_number = input_number//10\nelse:\n    print('Yes')",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.5573333333333333
+  },
+  {
+   "qid": "abc327_b",
+   "cand_idx": 2,
+   "code": "import sys\n\ndef main():\n    # Read from standard input\n    input_number = int(sys.stdin.readline().strip())\n\n    # Calculate the square root\n    sqrt = input_number ** 0.5\n\n    # Check if the square root is an integer\n    if sqrt.is_integer():\n        # If so, square the square root to get the original number\n        result = int(sqrt) ** 2\n        # If the result is equal to the input number, print the square root\n        if result == input_number:\n            print(int(sqrt))\n        else:\n            # Otherwise, print -1\n            print(-1)\n    else:\n        # Print -1 if the square root is not an integer\n        print(-1)\n\nif __name__ == '__main__':\n    main()",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.5173333333333333
+  },
+  {
+   "qid": "abc307_b",
+   "cand_idx": 5,
+   "code": "import sys\n\nN = int(sys.stdin.readline())\nS = [sys.stdin.readline().strip() for _ in range(N)]\nfor i in range(N):\n    for j in range(i+1, N):\n        if ''.join(sorted(S[i] + S[j])) == 'aaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaa':\n            print('Yes')\n            sys.exit()\nprint('No')",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.612
+  },
+  {
+   "qid": "abc333_b",
+   "cand_idx": 0,
+   "code": "from typing import Tuple\n\ndef pentagon_segment_distance(s1: str, s2: str, t1: str, t2: str) -> str:\n    if s1 == s2:\n        return \"No\"\n    if t1 == t2:\n        return \"No\"\n    \n    if s1 == t1 or s1 == t2:\n        return \"Yes\"\n    elif s2 == t1 or s2 == t2:\n        return \"Yes\"\n    else:\n        return \"No\"\n\ndef pentagon_segment_distance_input() -> Tuple[str, str, str, str]:\n    s1, s2 = input().strip()\n    t1, t2 = input().strip()\n    return (s1, s2, t1, t2)\n\nif __name__ == \"__main__\":\n    s1, s2, t1, t2 = pentagon_segment_distance_input()\n    print(pentagon_segment_distance(s1, s2, t1, t2))",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.25066666666666665
+  },
+  {
+   "qid": "abc331_a",
+   "cand_idx": 31,
+   "code": "def next_day(y, m, d, M, D):\n    # If we're at the end of the month, go to the next month\n    if d == D:\n        m += 1\n        d = 1\n        # If we're at the end of the year, go to the next year\n        if m == M + 1:\n            y += 1\n            m = 1\n    return y, m, d\n\nif __name__ == '__main__':\n    M, D = map(int, input().split())\n    y, m, d = map(int, input().split())\n    y, m, d = next_day(y, m, d, M, D)\n    print(y, m, d)",
+   "frac": 0.5454545454545454,
+   "n_tests": 11,
+   "n_failed": 5,
+   "iid_null": 0.3054545454545455
+  },
+  {
+   "qid": "abc336_b",
+   "cand_idx": 25,
+   "code": "import sys\nN = int(sys.stdin.readline().strip())\nprint(bin(N).count(\"0\", -1))",
+   "frac": 0.4,
+   "n_tests": 15,
+   "n_failed": 9,
+   "iid_null": 0.6173333333333333
+  },
+  {
+   "qid": "abc305_b",
+   "cand_idx": 10,
+   "code": "# Read input\np, q = input().split()\n\n# Define distance between points\ndistances = {\n    'A': {'B': 3},\n    'B': {'A': 3, 'C': 1},\n    'C': {'B': 1, 'D': 4},\n    'D': {'C': 4, 'E': 1},\n    'E': {'D': 1, 'F': 5},\n    'F': {'E': 5, 'G': 9},\n    'G': {'F': 9}\n}\n\n# Calculate distance between p and q\ndistance = 0\ncurrent_point = p\nwhile current_point != q:\n    next_point = list(distances[current_point].keys())[0]\n    distance += distances[current_point][next_point]\n    current_point = next_point\n\n# Print output\nprint(distance)",
+   "frac": 0.5,
+   "n_tests": 14,
+   "n_failed": 7,
+   "iid_null": 0.11142857142857142
+  },
+  {
+   "qid": "abc324_b",
+   "cand_idx": 3,
+   "code": "from collections import defaultdict\nimport math\n\ndef find_x_y(n):\n\n    # Calculate the prime factors of n\n    factors = defaultdict(int)\n    for i in range(2, int(math.sqrt(n))+1):\n        while n % i == 0:\n            factors[i] += 1\n            n //= i\n    if n > 1:\n        factors[n] += 1\n\n    # Check if n can be expressed as 2^x * 3^y\n    if '2' in factors:\n        x = factors['2']\n    else:\n        x = 0\n    if '3' in factors:\n        y = factors['3']\n    else:\n        y = 0\n\n    # Print the result\n    if x % 2 == 0 and y % 3 == 0 and x >= y:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\n# Read from standard input\nn = int(input())\nfind_x_y(n)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.56
+  },
+  {
+   "qid": "abc337_a",
+   "cand_idx": 13,
+   "code": "N = int(input())\nteams = [list(map(int, input().split())) for _ in range(N)]\nscore = [sum(team[:2]) for team in teams]\nif sum(score) % 2 == 0:\n    if max(score) == min(score):\n        print('Draw')\n    else:\n        print('Aoki' if max(score) > min(score) else 'Takahashi')\nelse:\n    print('Takahashi' if max(score) > min(score) else 'Aoki')",
+   "frac": 0.5384615384615384,
+   "n_tests": 13,
+   "n_failed": 6,
+   "iid_null": 0.7830769230769231
+  },
+  {
+   "qid": "1873_B",
+   "cand_idx": 26,
+   "code": "for _ in range(int(input())):\n    n = int(input())\n    a = list(map(int, input().split()))\n    max_prod = 1\n    for i in range(n):\n        temp = a.copy()\n        temp[i] += 1\n        prod = 1\n        for j in temp:\n            prod *= j\n        max_prod = max(max_prod, prod)\n    print(max_prod)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.06266666666666666
+  },
+  {
+   "qid": "abc329_b",
+   "cand_idx": 5,
+   "code": "import sys\n\nN = int(sys.stdin.readline())\nA = list(map(int, sys.stdin.readline().split()))\n\nmax_value = max(A)\nfor num in A:\n    if num < max_value:\n        print(num)\n        break",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.44
+  },
+  {
+   "qid": "abc320_b",
+   "cand_idx": 31,
+   "code": "def max_palindrome_length(S):\n    n = len(S)\n    # Create a 2D array for the longest palindrome at each substring\n    dp = [[0] * n for _ in range(n)]\n    \n    # Every single character is a palindrome of length 1\n    for i in range(n):\n        dp[i][i] = 1\n    \n    # Check for palindromes of length 2 and above\n    for length in range(2, n + 1):\n        for start in range(n - length + 1):\n            end = start + length - 1\n            if S[start] == S[end] and length == 2:\n                dp[start][end] = 2\n            elif S[start] == S[end]:\n                dp[start][end] = dp[start + 1][end - 1] + 2\n            else:\n                dp[start][end] = max(dp[start + 1][end], dp[start][end - 1])\n    \n    return dp[0][n - 1]\n\n# Read from standard input\nS = input()\n\n# Print the answer\nprint(max_palindrome_length(S))",
+   "frac": 0.5333333333333333,
+   "n_tests": 15,
+   "n_failed": 7,
+   "iid_null": 0.5013333333333333
+  },
+  {
+   "qid": "abc303_b",
+   "cand_idx": 5,
+   "code": "import sys\n\nN, M = map(int, sys.stdin.readline().split())\na = [list(map(int, sys.stdin.readline().split())) for _ in range(M)]\n\ndef count_bad_moods(N, M, a):\n    S = sum(a[i][j] == a[i][j+1] for i in range(M) for j in range(N-1))\n    return S\n\nprint(count_bad_moods(N, M, a))",
+   "frac": 0.42857142857142855,
+   "n_tests": 14,
+   "n_failed": 8,
+   "iid_null": 0.13857142857142857
+  },
+  {
+   "qid": "abc340_a",
+   "cand_idx": 42,
+   "code": "import sys\n\n# Read the input as a list of strings from standard input\ninput_list = sys.stdin.read().split()\n\n# Convert the list of strings to integers\nA, B, D = map(int, input_list)\n\n# Perform the arithmetic sequence calculation\nif A + D * (B - A) == B:\n    for i in range(A, B + 1, D):\n        print(i, end=\" \")\n    print()\nelse:\n    print(\"Error: No arithmetic sequence exists.\")",
+   "frac": 0.4166666666666667,
+   "n_tests": 12,
+   "n_failed": 7,
+   "iid_null": 0.8266666666666667
+  },
+  {
+   "qid": "abc323_a",
+   "cand_idx": 0,
+   "code": "ans = \"Yes\" if all([s % 2 == 0 for s in range(2, 16, 2)]) else \"No\"\nprint(ans)",
+   "frac": 0.4666666666666667,
+   "n_tests": 15,
+   "n_failed": 8,
+   "iid_null": 0.5613333333333334
+  },
+  {
+   "qid": "abc331_b",
+   "cand_idx": 23,
+   "code": "# Read input\nN, S, M, L = map(int, input().split())\n\n# Initialize variables\nmin_cost = float('inf')\n\n# Iterate over possible number of 12-egg packs\nfor x in range(N // 12 + 1):\n    # Iterate over possible number of 8-egg packs\n    for y in range((N - 12 * x) // 8 + 1):\n        # Calculate cost\n        cost = x * L + y * M + (N - 12 * x - 8 * y) * S\n        # Update minimum cost\n        min_cost = min(min_cost, cost)\n\n# Print result\nprint(min_cost)",
+   "frac": 0.4,
+   "n_tests": 15,
+   "n_failed": 9,
+   "iid_null": 0.068
+  },
+  {
+   "qid": "abc338_b",
+   "cand_idx": 17,
+   "code": "import sys\nfrom collections import defaultdict\n\n# input_string = sys.stdin.read().splitlines()[0]\n# print(max(set(input_string), key=input_string.count))\n# print(sorted(set(input_string), key=input_string.count)[-1])\n\ninput_string = sys.stdin.read().splitlines()[0]\nletter_count = defaultdict(lambda: 0)\nfor char in input_string:\n    letter_count[char] += 1\nmax_count = max(letter_count.values())\nmost_frequent_chars = sorted(letter_count, key=letter_count.get)[-1]\nprint(most_frequent_chars)",
+   "frac": 0.5454545454545454,
+   "n_tests": 11,
+   "n_failed": 5,
+   "iid_null": 0.6236363636363635
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# PROVENANCE: research repo scripts/modal_h1.py :: _hint_context(hint). The frozen HINT
+#   context block (parallel structure to the TRACE block). Used for the §4.2 manipulation
+#   cell, the §4.4 Qwen HINT stratum arm, the §4.5 DeepSeek HINT arm, and (with a
+#   self-generated hint substituted for {hint}) the SELFHINT arms. {hint} is a
+#   two-sentence approach-level natural-language hint. This block is inserted into the
+#   base_completion scaffold.
+# Authoritative builder: src/scaffolds.py::hint_context().
+#
+# ==================== TEMPLATE (verbatim; {..} are substitution fields) ====================
+Approach hint: {hint}
+Write a correct complete program.
+# ==========================================================================================
