@@ -5,7 +5,7 @@ authors:
   - family-names: Marrujo
     given-names: Max
     # alias: Ajax
-repository-code: "TODO: public repository URL (GitHub not yet set up)"
+repository-code: "https://github.com/majax7714/qwen-pathology"
 license: MIT
 version: "1.0.0"
 date-released: "TODO"
